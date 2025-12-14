@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Abu Talha | Nuclear Physics Enthusiast</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --accent-glow: #0dcaf0;
+            --dark-bg: #0a0e17;
+            --card-bg: #141a2b;
+            --text-light: #e0eaff;
+            --text-muted: #a3b8ff;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: linear-gradient(to bottom, rgba(10, 14, 23, 0.95), transparent);
+            backdrop-filter: blur(15px);
+            transition: background 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 14, 23, 0.98) !important;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-glow) !important;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-blue);
+            border: none;
+            box-shadow: 0 4px 15px rgba(13,110,253,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--accent-glow);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(13,202,240,0.4);
+        }
+
+        
+
+        .masthead {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 100px;
+            background: linear-gradient(to bottom, #0f1629, #0a0e17),
+                url('https://media.istockphoto.com/id/1599172718/photo/blue-glowing-quantum-energy-correlation-in-space.jpg?s=612x612&w=0&k=20&c=kDVn6b6leOCAPTdqBUW3x2WZUF6fc8gkdXb504aDZJU=') center/cover no-repeat;
+            text-align: center;
+        }
+
+        .masthead-heading {
+            font-size: 5rem;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(13, 110, 253, 0.5);
+        }
+
+        .masthead-subheading {
+            font-size: 2rem;
+            color: var(--accent-glow);
+            font-weight: 600;
+        }
+
+        .section-heading {
+            color: white;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        .portfolio-item,
+        .photo-item {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-item:hover,
+        .photo-item:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(13, 110, 253, 0.3);
+        }
+
+        .portfolio-hover,
+        .photo-hover {
+            background: linear-gradient(to bottom, transparent, rgba(13, 110, 253, 0.7));
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-hover,
+        .photo-item:hover .photo-hover {
+            opacity: 0.9;
+        }
+
+        .achievement-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid var(--primary-blue);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            transform: translateX(10px);
+        }
+
+        .footer {
+            background: linear-gradient(to top, #06090f, #0f1629);
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid #223355;
+        }
+
+        .btn-social {
+            background: var(--card-bg);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .btn-social:hover {
+            background: var(--primary-blue);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(13, 110, 253, 0.4);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--primary-blue);
+            border-radius: 16px;
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#about">MD Abu Talha</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#photos">Gallery</a></li>
+                    <li class="nav-item ms-lg-4">
+                        <a class="btn btn-primary-custom text-white px-4 py-2 rounded-pill"
+                            href="/file/TALHA_ RESUME_.pdf" download="MD_Abu_Talha_Resume.pdf">
+                            <i class="fas fa-download me-2"></i>Download Resume
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="masthead" id="about">
+        <div class="container px-4 px-lg-5">
+            <div class="masthead-subheading">Hello, I'm</div>
+            <div class="masthead-heading text-uppercase">MD Abu Talha</div>
+            <p class="lead mt-4 mb-5" style="max-width: 900px; margin: 0 auto;">
+                A dedicated Physics graduate with a profound passion for <strong>Nuclear Physics</strong>.
+                Specialized in theoretical, experimental, and computational approaches to nuclear reactions, radiation
+                detection, and particle physics.
+                Finalist in the prestigious Russian Government Open Doors Scholarship (2025-2026) for Master's in
+                Nuclear Physics.
+            </p>
+            <a class="btn btn-primary-custom btn-xl text-uppercase rounded-pill px-5 py-3"
+                href="/file/_TALHA_ CV .pdf" download="MD_Abu_Talha_CV.pdf">
+                <i class="fas fa-download me-2"></i> Download CV
+            </a>
+
+            <a class="btn btn-primary-custom btn-xl text-uppercase rounded-pill px-5 py-3" href="/file/Academic transcript 2008101_.pdf"
+                download="MD_Abu_Talha_transcript.pdf">
+                <i class="fas fa-download me-2"></i> Download Transcript
+            </a>
+        </div>
+    </header>
+
+    <section class="page-section py-5" id="skills">
+        <div class="container px-4 px-lg-5">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Skills & Expertise</h2>
+                <h3 class="section-subheading text-muted mt-3">Core Competencies in Physics</h3>
+            </div>
+            <div class="row text-center g-5">
+                <div class="col-md-4">
+                    <span class="fa-stack fa-5x mb-4">
+                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fas fa-atom fa-stack-1x fa-inverse"></i>
+                    </span>
+                    <h4 class="fw-bold">Nuclear & Modern Physics</h4>
+                    <p class="text-muted">Nuclear Reactions • Radioactive Decay • Particle Physics • Quantum Mechanics •
+                        Radiation Detection • Reactor Physics</p>
+                </div>
+                <div class="col-md-4">
+                    <span class="fa-stack fa-5x mb-4">
+                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fas fa-flask fa-stack-1x fa-inverse"></i>
+                    </span>
+                    <h4 class="fw-bold">Classical Physics</h4>
+                    <p class="text-muted">Mechanics • Electromagnetism • Thermodynamics • Optics • Waves & Oscillations
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <span class="fa-stack fa-5x mb-4">
+                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fas fa-laptop-code fa-stack-1x fa-inverse"></i>
+                    </span>
+                    <h4 class="fw-bold">Computational Tools</h4>
+                    <p class="text-muted">Python (NumPy, SciPy, Matplotlib) • MATLAB • LaTeX • Fortran • Geant4 • Data
+                        Analysis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section py-5" id="achievements">
+        <div class="container px-4 px-lg-5">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Achievements & Certificates</h2>
+                <h3 class="section-subheading text-muted mt-3">Recognitions and Academic Excellence</h3>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="achievement-item">
+                        <h5 class="fw-bold text-primary">Open Doors Russian Scholarship Olympiad – Finalist (2025-2026)
+                        </h5>
+                        <p class="text-muted">Top international ranking for Master's in Nuclear Physics track.</p>
+                    </div>
+                    <div class="achievement-item">
+                        <h5 class="fw-bold text-primary">B.Sc. in Physics – CGPA 3.66/4.00</h5>
+                        <p class="text-muted">Hajee Mohammad Danesh Science & Technology University – Excellence in
+                            Nuclear Physics and Quantum Mechanics.</p>
+                    </div>
+                    <div class="achievement-item">
+                        <h5 class="fw-bold text-primary">Dean's List Award (Multiple Semesters)</h5>
+                        <p class="text-muted">Recognized for consistent outstanding academic performance.</p>
+                    </div>
+                    <div class="achievement-item">
+                        <h5 class="fw-bold text-primary">Certificate in Computational Physics</h5>
+                        <p class="text-muted">Advanced training in Python-based physics simulations and data analysis.
+                        </p>
+                    </div>
+                    <div class="achievement-item">
+                        <h5 class="fw-bold text-primary">National Physics Olympiad Participant</h5>
+                        <p class="text-muted">Represented institution at regional and national levels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section py-5" id="portfolio">
+        <div class="container px-4 px-lg-5">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Research Projects</h2>
+                <h3 class="section-subheading text-muted mt-3">Computational and Experimental Work in Nuclear Physics
+                </h3>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
+                            <div class="portfolio-hover d-flex align-items-center justify-content-center">
+                                <i class="fas fa-search-plus fa-3x text-white"></i>
+                            </div>
+                            <img class="img-fluid"
+                                src="https://www.learner.org/wp-content/uploads/2019/02/Chemistry-KineticsNuclearChem-CatalystsActivationEnergy-Fig12-7.jpg"
+                                alt="Nuclear Reaction Simulation Graph" />
+                        </a>
+                        <div class="portfolio-caption text-center py-4">
+                            <h5 class="fw-bold">Nuclear Reaction Cross-Section Analysis</h5>
+                            <p class="text-muted">Computational Physics Simulation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal2">
+                            <div class="portfolio-hover d-flex align-items-center justify-content-center">
+                                <i class="fas fa-search-plus fa-3x text-white"></i>
+                            </div>
+                            <img class="img-fluid"
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Gamma_Spectrum_Uranium_Ore.svg/1200px-Gamma_Spectrum_Uranium_Ore.svg.png"
+                                alt="Gamma Ray Spectroscopy Graph" />
+                        </a>
+                        <div class="portfolio-caption text-center py-4">
+                            <h5 class="fw-bold">Gamma Ray Spectroscopy</h5>
+                            <p class="text-muted">Experimental Nuclear Physics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal3">
+                            <div class="portfolio-hover d-flex align-items-center justify-content-center">
+                                <i class="fas fa-search-plus fa-3x text-white"></i>
+                            </div>
+                            <img class="img-fluid"
+                                src="https://phet.colorado.edu/sims/quantum-tunneling/quantum-tunneling-600.png"
+                                alt="Quantum Tunneling Simulation" />
+                        </a>
+                        <div class="portfolio-caption text-center py-4">
+                            <h5 class="fw-bold">Quantum Tunneling Simulation</h5>
+                            <p class="text-muted">Numerical Methods in Quantum Mechanics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section py-5" id="photos">
+        <div class="container px-4 px-lg-5">
+            <div class="text-center mb-5">
+                <h2 class="section-heading text-uppercase">Photo Gallery</h2>
+                <h3 class="section-subheading text-muted mt-3">Moments from My Academic Journey</h3>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="photo-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#photoModal1">
+                            <div class="photo-hover d-flex align-items-center justify-content-center">
+                                <i class="fas fa-search-plus fa-3x text-white"></i>
+                            </div>
+                            <img class="img-fluid"
+                                src="https://newscenter.lbl.gov/wp-content/uploads/2023/10/XBD-202307-137-010.jpg"
+                                alt="Nuclear Physics Lab Experiment" />
+                        </a>
+                        <div class="photo-caption text-center py-4">
+                            <h5 class="fw-bold">Nuclear Physics Laboratory</h5>
+                            <p class="text-muted">Radiation Detection & Mapping Experiment</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="photo-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#photoModal2">
+                            <div class="photo-hover d-flex align-items-center justify-content-center">
+                                <i class="fas fa-search-plus fa-3x text-white"></i>
+                            </div>
+                            <img class="img-fluid"
+                                src="https://w3.physics.arizona.edu/sites/default/files/styles/az_natural/public/2024-05/23_0584_CoS_physics_convo-575_0.jpg.webp?itok=xt1wDxh8"
+                                alt="Physics Graduation Ceremony" />
+                        </a>
+                        <div class="photo-caption text-center py-4">
+                            <h5 class="fw-bold">Graduation Day</h5>
+                            <p class="text-muted">B.Sc. in Physics Convocation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="photo-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#photoModal3">
+                            <div class="photo-hover d-flex align-items-center justify-content-center">
+                                <i class="fas fa-search-plus fa-3x text-white"></i>
+                            </div>
+                            <img class="img-fluid"
+                                src="https://www.unco.edu/nhs/physics-astronomy/images/2020RaubPoster.jpg"
+                                alt="Physics Conference Poster" />
+                        </a>
+                        <div class="photo-caption text-center py-4">
+                            <h5 class="fw-bold">National Physics Conference</h5>
+                            <p class="text-muted">Presenting Research Poster</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center text-center text-lg-start">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <p class="mb-0">&copy; MD Abu Talha 2025. All rights reserved.</p>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="d-flex justify-content-center gap-4">
+                        <a class="btn btn-social" href="https://www.linkedin.com/in/mdabutalha11/" target="_blank"><i
+                                class="fab fa-linkedin-in fa-lg"></i></a>
+                        <a class="btn btn-social" href="https://github.com/MDABUTALHA-11" target="_blank"><i
+                                class="fab fa-github fa-lg"></i></a>
+                        <a class="btn btn-social" href="https://researchgate.net" target="_blank"><i
+                                class="fab fa-researchgate fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <p class="mb-0 text-muted">Passionate about Nuclear Physics Research</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Basic Modals (expand with your actual images/content) -->
+    <div class="modal fade" id="portfolioModal1" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Nuclear Reaction Cross-Section Analysis</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img class="img-fluid mb-4"
+                        src="https://www.learner.org/wp-content/uploads/2019/02/Chemistry-KineticsNuclearChem-CatalystsActivationEnergy-Fig12-7.jpg"
+                        alt="Detailed Simulation" />
+                    <p>Neutron-induced fission cross-section simulation using Python, validated against EXFOR database.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling & active nav
+        document.querySelectorAll('a.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            let current = 'about';
+            document.querySelectorAll('section').forEach(section => {
+                if (window.pageYOffset >= section.offsetTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
